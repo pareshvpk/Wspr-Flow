@@ -1,0 +1,10 @@
+.env
+node_modules/
+dist/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.tsbuildinfo
+*.db
+*.db-shm
+*.db-wal

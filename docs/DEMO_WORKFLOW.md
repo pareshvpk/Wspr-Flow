@@ -1,0 +1,6 @@
+# Demonstration
+
+1. Start the app as described in the README. Search the library for `sample` to see the labelled sample observation.
+2. Choose Share knowledge, provide a pseudonym and experience, then explicitly consent. Answer the seven prompts using text or supported browser speech. Review the transcript and explicitly approve it. Note the reference ID; the submission stays restricted.
+3. An authorized administrator provisions a qualified reviewer with `docker compose exec api python -m backend.review create-reviewer USERNAME`, entering a unique secret when prompted. The reviewer inspects the record with `docker compose exec api python -m backend.review show ID --reviewer USERNAME`. After an actual safety assessment, the reviewer may run `docker compose exec api python -m backend.review approve ID --reviewer USERNAME --rationale "Reason"`. The CLI prompts for the reviewer secret. A reviewer can re-restrict it with `restrict` and the same arguments. Never represent a demo decision as a real qualified review.
+4. Search for distinctive words from the reviewed contribution or ask a question in Learner Mode. Only contributor-approved and safety-reviewed entries appear. The local Python equivalent uses `py -m backend.review` and the same `SKILLVAULT_DB` environment value as the server.
